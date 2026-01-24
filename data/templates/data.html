@@ -1,0 +1,104 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Solar Data</title>
+    <link rel="stylesheet" href="{% static 'data.css' %}">
+    <link rel="shortcut icon" type="image/png" href="{% static 'images/favicon.png' %}"/>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">☀ Solar Project</div>
+        <ul class="nav-links">
+            <li><a href="{% url 'home'  %}">Home</a></li>
+            <li><a href="{% url 'ser_data'  %}">Data</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>Solar Energy Data</h1>
+        <p>Select date to view solar measurements</p>
+    </header>
+
+    <!-- Date Input Section -->
+    <section class="filter-section">
+        <label for="date">📅 Select Date:</label>
+        <input type="date" id="date" >
+        <button class="submit-btn" onclick="but_click()">Submit</button>
+    </section>
+    <section class="filter-section">
+        <button class="submit-btn" onclick="download_excel()" >EXCEL</button>
+        <button class="submit-btn" onclick="download_pdf()" >PDF</button>
+    </section>
+
+    <!-- Table Section -->
+    <section class="table-section" id="dataTable">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Voltage (V)</th>
+                    <th>Current (A)</th>
+                    <th>Power (W)</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="chart-section">
+        <h2>📊 Solar Data Graphs</h2>
+
+        <div class="chart-container">
+            <canvas id="voltageChart"></canvas>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="currentChart"></canvas>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="powerChart"></canvas>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Solar Project | Data Monitoring</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script>
+    const timeLabels = [
+            {% for i in ser %}
+                "{{ i.time }}",
+            {% endfor %}
+        ];
+
+        const voltageData = [
+            {% for i in ser %}
+                {{ i.voltage }},
+            {% endfor %}
+        ];
+
+        const currentData = [
+            {% for i in ser %}
+                {{ i.current }},
+            {% endfor %}
+        ];
+
+        const powerData = [
+            {% for i in ser %}
+                {{ i.power }},
+            {% endfor %}
+        ];
+    </script>
+    <script src="{% static 'data.js' %}"></script>
+</body>
+</html>

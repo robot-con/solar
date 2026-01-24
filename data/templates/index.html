@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Solar Energy Project</title>
+    <link rel="stylesheet" href="{% static 'index.css' %}">
+    <link rel="shortcut icon" type="image/png" href="{% static 'images/favicon.png' %}"/>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">☀ Solar Project</div>
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'ser_data' %}">Data</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section home">
+        <h1>Renewable Solar Energy</h1>
+        <p>
+            Solar energy is a clean, renewable source of power that reduces
+            carbon emissions and helps create a sustainable future.
+        </p>
+        <button class="btn">Learn More</button>
+    </section>
+
+    <!-- Data Section -->
+    <section id="data" class="section data">
+        <h2>Solar System Data</h2>
+
+        <div class="card-container">
+            <div class="card">
+                <h3>Panel Output</h3>
+                <p>450 Watts</p>
+            </div>
+
+            <div class="card">
+                <h3>Battery Storage</h3>
+                <p>5 kWh</p>
+            </div>
+
+            <div class="card">
+                <h3>Daily Energy</h3>
+                <p>12 Units</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Solar Energy Project</p>
+    </footer>
+
+</body>
+</html>
